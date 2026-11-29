@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this, please cite it as below.
+title: Your Dataset or Code Title
+version: 1.0.0
+authors:
+  - family-names: Ahammad
+    given-names: Md Sajib
+    affiliation: Daffodil International University
+    orcid: https://orcid.org/0009-0007-2735-6794
+license: MIT
+repository-code: https://github.com/mdsajib1473/mdsajib1473-Data-repo-DF
