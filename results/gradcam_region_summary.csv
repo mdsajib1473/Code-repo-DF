@@ -1,0 +1,9 @@
+exp,model,label,inner_face,boundary,outside
+finetuned,xception,1,0.607,0.31,0.084
+finetuned,xception,0,0.07,0.235,0.695
+finetuned,efficientnet_b4,1,0.583,0.23399999999999999,0.183
+finetuned,efficientnet_b4,0,0.019,0.036000000000000004,0.945
+comp_matched,xception,1,0.69,0.261,0.049
+comp_matched,xception,0,0.242,0.245,0.513
+comp_matched,efficientnet_b4,1,0.5379999999999999,0.258,0.205
+comp_matched,efficientnet_b4,0,0.285,0.182,0.5329999999999999

@@ -1,0 +1,11 @@
+,Train,Val.,Test,Total
+Primary split (disjoint in source identity),,,,
+Source identities,18,3,5,26
+Real videos,64,10,25,99
+"Fake videos, full",697,78,250,1025
+"Fake videos, clean",570,71,209,850
+Test reals targeted by training fakes,-,-,24/25,-
+E12 (disjoint in source identity and target video),,,,
+Real videos,64,10,25,99
+Fake videos,534,14,42,590
+Discarded fakes,,,,435

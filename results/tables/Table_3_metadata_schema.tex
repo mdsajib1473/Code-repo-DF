@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{Metadata schema: 23 fields in six groups.}\label{tab:schema}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Group & Fields (controlled values) \\
+\midrule
+Identifiers (5) & video_id; deepfake_video_filename; real_video_filename; image_id; source_image_filename \\
+Generation (4) & generation_tool (Roop); manipulation_type (FaceSwap, real); manipulation_type_pct (0.0, 100.0, 33.33, 66.67); enhancement_used (GFPGAN) \\
+Technical (5) & duration_seconds; fps; resolution; video_codec (H264); compression_level (Raw) \\
+Capture (5) & lighting_condition (Dim, Directional, Overexposed, Standard); head_pose (Angled, Frontal, Mixed); speaking_status (Speaking); speaking_status_pct (100.0); occlusion (Transient) \\
+Demographic (3) & ethnicity_region (Mixed/International, South Asian); gender_source (Female, Male); gender_target (Female, Male) \\
+Label (1) & label (fake=1, real=0) \\
+\bottomrule
+\end{tabular}
+\end{table}

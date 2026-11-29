@@ -1,0 +1,13 @@
+Setting,Value
+Backbones,"Xception, EfficientNet-B4 (timm, ImageNet weights); Meso4 from scratch"
+Input,"Aligned face crop, 256x256 px"
+Frames per video,"12 (training, validation); 32 (test)"
+Class balance,Class-balanced sampler
+Augmentation,Horizontal flip; 8-px reflection pad and random crop
+Optimiser,"AdamW, weight decay 1e-4, cosine schedule, mixed precision"
+Learning rate,0.0001 (Xception); 0.0001 (EfficientNet-B4); 0.001 (Meso4)
+"Batch, epochs","32; 6, best epoch by validation video AUC"
+Seeds,"0-4 per model, condition and subset"
+Metrics,Video AUC (primary); AP; EER; balanced accuracy at 0.5 and at the validation Youden threshold; frame AUC
+Intervals,"95% t-interval over 5 seeds; 2,000-sample stratified bootstrap"
+Hardware,NVIDIA L4
