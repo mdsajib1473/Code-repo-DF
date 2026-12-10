@@ -1,5 +1,5 @@
-# Drawing functions for Figs. 8 and 9 (shared by the notebook and this local redraw).
-import numpy as np, pandas as pd, matplotlib
+"""Drawing functions for Figs. 8 and 9, shared with the notebook."""
+import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"], "font.size": 10.5, "font.weight": "bold",
@@ -30,7 +30,6 @@ def draw_fig9(cal, gcs, area, maps, masks=None):
     fig = plt.figure(figsize=(12.5, 9.2))
     outer = fig.add_gridspec(2, 1, height_ratios=[1, 1.15], hspace=0.42)
     top = outer[0].subgridspec(1, 3, width_ratios=[1.35, 1.0, 0.9], wspace=0.42)
-    # (a) class-balanced ECE on the test split
     ax = fig.add_subplot(top[0])
     conds = [("finetuned", "Standard", BLUE), ("enh_matched", "Enh.-matched", SKY), ("comp_matched", "Comp.-matched", "#003F66"), ("joint_matched", "Joint control", PURPLE)]
     w = 0.2; x = np.arange(len(MODELS))
@@ -40,14 +39,12 @@ def draw_fig9(cal, gcs, area, maps, masks=None):
     ax.set_xticks(x); ax.set_xticklabels([ML[m] for m in MODELS], fontsize=9.5); ax.set_ylabel("Class-balanced ECE")
     ax.set_title("(a) In-domain test split", loc="left", fontsize=11); ax.legend(frameon=False, fontsize=9, loc="upper left", ncol=2)
     ax.set_ylim(0, 0.33)
-    # (b) ECE outward (standard training)
     ax = fig.add_subplot(top[1])
     for k, (sp, lab, col) in enumerate([("test", "Test split", BLUE), ("external_dfdc", "DFDC", RED), ("external_celebdf", "Celeb-DF v2", ORANGE)]):
         v = [cal.query("exp == 'finetuned' and model == @m and split == @sp").ece.iloc[0] for m in MODELS]
         ax.bar(x + (k - 1) * 0.27, v, 0.25, color=col, label=lab, edgecolor="black", lw=0.3)
     ax.set_xticks(x); ax.set_xticklabels(["Xcep.", "EffNet-B4", "Meso4"], fontsize=9.5); ax.set_ylabel("ECE"); ax.set_ylim(0, 0.62)
     ax.set_title("(b) Standard models, outward", loc="left", fontsize=11); ax.legend(frameon=False, fontsize=9, loc="upper left")
-    # (c) zero-shot
     ax = fig.add_subplot(top[2])
     zs = cal[cal.exp == "zero_shot"].sort_values("ece_balanced")
     names = {"LSDA": "LSDA (3rd party)", "SBI_c23": "SBI c23", "UCF": "UCF", "LSDA_retrain": "LSDA retrain", "SBI_raw": "SBI raw"}
@@ -56,7 +53,6 @@ def draw_fig9(cal, gcs, area, maps, masks=None):
     for i, v in enumerate(zs.ece_balanced):
         ax.text(v + 0.005, i, f"{v:.3f}", va="center", fontsize=9)
     ax.set_xlim(0, 0.4); ax.set_xlabel("Class-balanced ECE"); ax.set_title("(c) Zero-shot, all videos", loc="left", fontsize=11)
-    # (d) Grad-CAM region shares
     bot = outer[1].subgridspec(2, 3, width_ratios=[1.55, 1, 1], wspace=0.12, hspace=0.32)
     ax = fig.add_subplot(bot[:, 0])
     rows = [(e, m, l) for m in ["xception", "efficientnet_b4"] for e in ["finetuned", "comp_matched"] for l in (1, 0)]
@@ -76,7 +72,6 @@ def draw_fig9(cal, gcs, area, maps, masks=None):
               ["Inner face", "Boundary", "Outside", f"Inner-face area ({100 * area['inner_face']:.0f}%)"],
               frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=9.3)
     ax.set_title("(d) Grad-CAM attention by region", loc="left", fontsize=11)
-    # (e-h) mean fake minus real maps
     k = 0
     for i, e in enumerate(["finetuned", "comp_matched"]):
         for j, m in enumerate(["xception", "efficientnet_b4"]):
