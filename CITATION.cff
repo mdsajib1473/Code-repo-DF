@@ -1,11 +1,13 @@
 cff-version: 1.2.0
 message: If you use this, please cite it as below.
-title: Perfect scores, ambiguous evidence: An audit protocol for pipeline shortcuts in face-swap datasets, demonstrated on consenting Bangladeshi identities
-version: 1.0.0
+title: "Perfect scores, ambiguous evidence: An audit protocol for pipeline shortcuts in face-swap datasets, demonstrated on consenting Bangladeshi identities"
+version: 1.0.2
+date-released: 2026-12-10
 authors:
   - family-names: Ahammad
     given-names: Md Sajib
     affiliation: Daffodil International University
     orcid: https://orcid.org/0009-0007-2735-6794
 license: MIT
-repository-code: https://github.com/mdsajib1473/mdsajib1473-Data-repo-DF
+repository-code: https://github.com/mdsajib1473/Code-repo-DF
+doi: 10.5281/zenodo.24664500
